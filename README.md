@@ -1,0 +1,58 @@
+# 《PowerSlave Exhumed》简体中文汉化
+
+这是 PC 版 *PowerSlave Exhumed* 的简体中文补丁工程。补丁是一个放进 `mods` 文件夹的模组包，不修改游戏原有的文件。仓库里只有工具、译文和文档，补丁要用自己的正版游戏在本地生成。
+
+**当前状态：测试版。** 文本、字体和打包已经离线校验，还没有在游戏里检查过。
+
+## 安装
+
+1. 按下文“从源码构建”生成 `dist/PowerslaveCN.kpf`。
+2. 在游戏目录里新建 `mods` 文件夹，把这个文件放进去。
+3. 启动游戏，语言保持 English。补丁替换的是英文文本，选其他语言会显示该语言的原文。
+
+卸载时删除 `mods/PowerslaveCN.kpf` 即可。
+
+## 覆盖范围
+
+| 内容 | 状态 |
+|---|---|
+| 菜单、设置、提示、物品说明、地名、成就名称和说明 | 已翻译，共 356 条 |
+| 中文字体 | 小号字体用思源宋体，大号字体用站酷庆科黄油体重绘成原版的蓝底金边 |
+| 开场和结局动画 | 英文配音，中文字幕制作中 |
+| 拉美西斯的语音 | 英文配音，原版没有字幕，正在研究 |
+| 语言选项里的 “English”、制作人员名单、启动时的 “Loading...” | 写在程序里，保留英文 |
+| 标题图和手柄按键图标 | 保留原样 |
+
+Steam 的成就列表由 Steam 提供，不受补丁影响。
+
+开发时使用 Steam 版（buildid 19569414）。GOG 版没有测试，构建时会核对所用文件的校验值，不一致就停止。
+
+## 从源码构建
+
+需要 Python 3.12 或更新版本，以及放有下列两个字体文件的文件夹：
+
+- `NotoSerifSC-VF.ttf`（[思源宋体可变字体](https://github.com/google/fonts/tree/main/ofl/notoserifsc)）
+- `ZCOOLQingKeHuangYou-Regular.ttf`（[站酷庆科黄油体](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou)）
+
+在仓库根目录执行，`<游戏目录>` 和 `<字体目录>` 换成实际路径：
+
+```powershell
+python -m pip install -r requirements.txt
+python tools/build.py --game "<游戏目录>" --fonts "<字体目录>"
+```
+
+构建约半分钟。脚本只读取游戏目录，结果写在 `dist/`。运行单元测试：
+
+```powershell
+python -m unittest discover -s tests
+```
+
+## 参与翻译
+
+译文在 `locales/zh-CN/strings.tsv`，每行依次是条目名、文本类型、原文校验值和译文。译名见 [名词表](docs/GLOSSARY.md)，格式和引擎的限制见 [技术记录](docs/TECHNICAL.md)，游戏内检查步骤见 [测试](docs/TESTING.md)。反馈问题时请附截图和所在场景。
+
+## 许可与致谢
+
+- 代码使用 [MIT 许可](LICENSE)，译文使用 [CC BY-SA 4.0](LICENSE-translations.md)。
+- 补丁里的中文字形来自思源宋体和站酷庆科黄油体，均使用 SIL Open Font License 1.1。
+- 游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，公开分发前需要确认权利人的许可。

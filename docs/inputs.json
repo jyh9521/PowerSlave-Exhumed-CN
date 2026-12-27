@@ -1,0 +1,14 @@
+{
+  "steam_buildid": "19569414",
+  "kpf_entries": {
+    "localization/loc_english.txt": "ab0dde694be674564c93773f7403b92b3006326b05d36096d15aa3466c0f5aeb",
+    "fonts/bigfont.kfont": "4228b5346f04b9abcef5e6fba67427b003da3191b38e8e52cd75134e040f8c98",
+    "fonts/bigfont.png": "9b957eff696030bd09f0b0836a8f0bade857e0148d2d856bb3e430f6427be9d3",
+    "fonts/smallfont.kfont": "c9f09277daf15f4fb8a23e8c083b6e5feabf3a15558a5459d9b5cb784c4e9a39",
+    "fonts/smallfont.png": "61721c8f7fc4ceb45307379e07c3de11b6acd1a641b4b1e3b5cbf0a0a81181bb"
+  },
+  "fonts": {
+    "NotoSerifSC-VF.ttf": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+    "ZCOOLQingKeHuangYou-Regular.ttf": "54f0c0df4308cd74cd0f2fd3494ae054dbc4a1fd6fa7d71f4807eb4cdd8b4136"
+  }
+}
