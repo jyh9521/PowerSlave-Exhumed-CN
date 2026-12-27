@@ -1,16 +1,24 @@
-# 《PowerSlave Exhumed》简体中文汉化
+# 《力之奴仆：重见天日》简体中文汉化
 
-这是 PC 版 *PowerSlave Exhumed* 的简体中文补丁工程。补丁是一个放进 `mods` 文件夹的模组包，不修改游戏原有的文件。仓库里只有工具、译文和文档，补丁要用自己的正版游戏在本地生成。
+这是 PC 版《力之奴仆：重见天日》（*PowerSlave Exhumed*）的简体中文补丁工程。文本和字体是放进 `mods` 文件夹的模组包，过场动画的字幕需要替换三个视频文件，安装脚本会先备份原文件。仓库里只有工具、译文和文档，补丁要用自己的正版游戏在本地生成。
 
-**当前状态：测试版。** 文本、字体和打包已经离线校验，还没有在游戏里检查过。
+**当前状态：测试版。** 文本、字体、动画字幕和打包已经离线校验，还没有在游戏里检查过。
 
 ## 安装
 
-1. 按下文“从源码构建”生成 `dist/PowerslaveCN.kpf`。
-2. 在游戏目录里新建 `mods` 文件夹，把这个文件放进去。
-3. 启动游戏，语言保持 English。补丁替换的是英文文本，选其他语言会显示该语言的原文。
+先按下文“从源码构建”生成补丁，再执行：
 
-卸载时删除 `mods/PowerslaveCN.kpf` 即可。
+```powershell
+python tools/install.py --game "<游戏目录>"
+```
+
+启动游戏时语言保持 English。补丁替换的是英文文本和英文版动画，选其他语言会显示该语言的原文。
+
+脚本把模组包放进 `mods`，把三个原版动画备份到 `movies/original` 后换成带字幕的版本。没有构建动画时只安装模组包。卸载并还原动画：
+
+```powershell
+python tools/install.py --game "<游戏目录>" --restore
+```
 
 ## 覆盖范围
 
@@ -18,8 +26,8 @@
 |---|---|
 | 菜单、设置、提示、物品说明、地名、成就名称和说明 | 已翻译，共 356 条 |
 | 中文字体 | 小号字体用思源宋体，大号字体用站酷庆科黄油体重绘成原版的蓝底金边 |
-| 开场和结局动画 | 英文配音，中文字幕制作中 |
-| 拉美西斯的语音 | 英文配音，原版没有字幕，正在研究 |
+| 开场和结局动画 | 英文配音，已加中文字幕 |
+| 拉美西斯的语音 | 英文配音，中文字幕放在单独的模组包 `PowerslaveCN-Ramses.kpf` 里 |
 | 语言选项里的 “English”、制作人员名单、启动时的 “Loading...” | 写在程序里，保留英文 |
 | 标题图和手柄按键图标 | 保留原样 |
 
@@ -41,7 +49,19 @@ python -m pip install -r requirements.txt
 python tools/build.py --game "<游戏目录>" --fonts "<字体目录>"
 ```
 
-构建约半分钟。脚本只读取游戏目录，结果写在 `dist/`。运行单元测试：
+模组包约半分钟生成。动画字幕另外构建，需要 `PATH` 里有带 libtheora 的 [FFmpeg](https://ffmpeg.org/)，用时几分钟：
+
+```powershell
+python tools/movies.py --game "<游戏目录>" --fonts "<字体目录>"
+```
+
+拉美西斯的字幕包约几秒生成。它改动了陵墓两张地图的脚本，如果进入陵墓时出错，删除 `mods/PowerslaveCN-Ramses.kpf` 就能恢复，其他译文不受影响：
+
+```powershell
+python tools/ramses.py --game "<游戏目录>" --fonts "<字体目录>"
+```
+
+三个构建脚本都只读取游戏目录，结果写在 `dist/`。运行单元测试：
 
 ```powershell
 python -m unittest discover -s tests
@@ -49,10 +69,10 @@ python -m unittest discover -s tests
 
 ## 参与翻译
 
-译文在 `locales/zh-CN/strings.tsv`，每行依次是条目名、文本类型、原文校验值和译文。译名见 [名词表](docs/GLOSSARY.md)，格式和引擎的限制见 [技术记录](docs/TECHNICAL.md)，游戏内检查步骤见 [测试](docs/TESTING.md)。反馈问题时请附截图和所在场景。
+译文在 `locales/zh-CN/strings.tsv`，每行依次是条目名、文本类型、原文校验值和译文。动画和拉美西斯的字幕是 `locales/zh-CN/movies/` 和 `locales/zh-CN/ramses/` 下的 SRT 文件，每条一行。译名见 [名词表](docs/GLOSSARY.md)，格式和引擎的限制见 [技术记录](docs/TECHNICAL.md)，游戏内检查步骤见 [测试](docs/TESTING.md)。反馈问题时请附截图和所在场景。
 
 ## 许可与致谢
 
 - 代码使用 [MIT 许可](LICENSE)，译文使用 [CC BY-SA 4.0](LICENSE-translations.md)。
 - 补丁里的中文字形来自思源宋体和站酷庆科黄油体，均使用 SIL Open Font License 1.1。
-- 游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，公开分发前需要确认权利人的许可。
+- 游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，带字幕的动画也包含原版画面和配音。公开分发前需要确认权利人的许可。

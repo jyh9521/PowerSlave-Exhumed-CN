@@ -10,5 +10,14 @@
   "fonts": {
     "NotoSerifSC-VF.ttf": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
     "ZCOOLQingKeHuangYou-Regular.ttf": "54f0c0df4308cd74cd0f2fd3494ae054dbc4a1fd6fa7d71f4807eb4cdd8b4136"
+  },
+  "movies": {
+    "intro-en.ogv": "e1067797d609af8c28fb6626226bba4dab1afeb9a3584890879ed77240b5a761",
+    "goodend-en.ogv": "85e15fa99c782fa0f4006917ce8708c9cb5ade613b2fb3c065fab9b065c4dcf2",
+    "badend-en.ogv": "46aef71cf60c7270bc2a717caed08367aff5a35686b57e1c12d292ad3cd1e974"
+  },
+  "ramses_scripts": {
+    "scripts/map/TOMB_script.txt": "28d1520f99d9f1feda23f9ea113d687c1a21ca99d33673059cd632e9dc0c5173",
+    "scripts/map/TOMBEND_script.txt": "8a161437537c75f2a0064ae972c24a88e6ca9dc34b77388e5f4ee730e5e95be4"
   }
 }
