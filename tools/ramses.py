@@ -31,7 +31,7 @@ MAPS = {
 }
 
 
-def place(eye, target, ahead=80, below=64, view=64):
+def place(eye, target, ahead=130, below=49, view=98):
     """A point in front of the eyes, below the centre of the view."""
     d = [t - e for t, e in zip(target, eye)]
     size = sum(v * v for v in d) ** 0.5

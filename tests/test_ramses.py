@@ -38,8 +38,8 @@ class RamsesTest(unittest.TestCase):
             ramses.patch('', ramses.MAPS['scripts/map/TOMB_script.txt'], [])
 
     def test_position_is_ahead_and_below(self):
-        x, y, z = ramses.place((0, 0, 0), (0, 100, 0))
-        self.assertEqual((round(x), round(y), round(z)), (0, 80, 0))
+        x, y, z = ramses.place((0, 0, 0), (0, 100, 0), ahead=80, below=50, view=64)
+        self.assertEqual((round(x), round(y), round(z)), (0, 80, 14))
 
 
 if __name__ == '__main__':
