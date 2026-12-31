@@ -40,7 +40,7 @@ Steam 的成就列表由 Steam 提供，不受补丁影响。
 
 需要 Python 3.12 或更新版本，以及放有下列两个字体文件的文件夹：
 
-- `NotoSerifSC-VF.ttf`（[思源宋体可变字体](https://github.com/google/fonts/tree/main/ofl/notoserifsc)）
+- `NotoSerifSC-VF.ttf`（[思源宋体可变字体](https://github.com/google/fonts/tree/main/ofl/notoserifsc)，下载 `NotoSerifSC[wght].ttf` 后改成这个文件名）
 - `ZCOOLQingKeHuangYou-Regular.ttf`（[站酷庆科黄油体](https://github.com/google/fonts/tree/main/ofl/zcoolqingkehuangyou)）
 
 在仓库根目录执行，`<游戏目录>` 和 `<字体目录>` 换成实际路径：
