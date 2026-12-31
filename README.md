@@ -1,24 +1,16 @@
 # 《力之奴仆：重见天日》简体中文汉化
 
-这是 PC 版《力之奴仆：重见天日》（*PowerSlave Exhumed*）的简体中文补丁工程。文本和字体是放进 `mods` 文件夹的模组包，过场动画的字幕需要替换三个视频文件，安装脚本会先备份原文件。仓库里只有工具、译文和文档，补丁要用自己的正版游戏在本地生成。
+这是 PC 版《力之奴仆：重见天日》（*PowerSlave Exhumed*）的简体中文补丁工程。安装器只有一个 exe，在玩家的电脑上用玩家自己的游戏文件生成补丁并装好，不需要另外安装任何软件。仓库里有工具、译文和文档，不含游戏文件。
 
 **当前状态：测试版。** 已在 Steam 版里载入全部 25 张地图，检查过菜单、提示、三段动画和拉美西斯的字幕，两个结局都能走到。检查时用控制台切换地图，还没有从头到尾正常通关一遍。范围见 [测试](docs/TESTING.md)。
 
 ## 安装
 
-先按下文“从源码构建”生成补丁，再执行：
-
-```powershell
-python tools/install.py --game "<游戏目录>"
-```
+退出游戏，运行 `PowerSlave-Exhumed-CN-v1.0.0.exe`，确认游戏目录后点“安装汉化”。需要 64 位的 Windows 10 或更新版本。给动画加字幕要用几十秒到几分钟，取决于处理器。
 
 启动游戏时语言保持 English。补丁替换的是英文文本和英文版动画，选其他语言会显示该语言的原文。
 
-脚本把模组包放进 `mods`，把三个原版动画备份到 `movies/original` 后换成带字幕的版本。没有构建动画时只安装模组包。卸载并还原动画：
-
-```powershell
-python tools/install.py --game "<游戏目录>" --restore
-```
+安装器把两个模组包放进 `mods`，把三个原版动画备份到 `movies/original` 后换成带字幕的版本。卸载时再运行一次，点“恢复原版”。
 
 ## 覆盖范围
 
@@ -34,7 +26,7 @@ python tools/install.py --game "<游戏目录>" --restore
 
 Steam 的成就列表由 Steam 提供，不受补丁影响。
 
-开发时使用 Steam 版（buildid 19569414）。GOG 版没有测试，构建时会核对所用文件的校验值，不一致就停止。
+开发时使用 Steam 版（buildid 19569414）。GOG 版没有测试，安装和构建时都会核对所用文件的校验值，不一致就停止。
 
 ## 从源码构建
 
@@ -62,7 +54,19 @@ python tools/movies.py --game "<游戏目录>" --fonts "<字体目录>"
 python tools/ramses.py --game "<游戏目录>" --fonts "<字体目录>"
 ```
 
-三个构建脚本都只读取游戏目录，结果写在 `dist/`。运行单元测试：
+三个构建脚本都只读取游戏目录，结果写在 `dist/`。不用安装器时，可以用脚本安装，加上 `--restore` 则恢复原版：
+
+```powershell
+python tools/install.py --game "<游戏目录>"
+```
+
+生成安装器前要先运行 `build.py` 和 `ramses.py`，还需要 Visual Studio 2022 生成工具的 C++ 组件。脚本会下载 zlib、libogg 和 libtheora 的源码并核对校验值：
+
+```powershell
+python tools/build_installer.py --version 1.0.0 --game "<游戏目录>" --fonts "<字体目录>"
+```
+
+运行单元测试，安装器的测试在生成安装器之后才会执行，并且需要 FFmpeg：
 
 ```powershell
 python -m unittest discover -s tests
@@ -76,4 +80,5 @@ python -m unittest discover -s tests
 
 - 代码使用 [MIT 许可](LICENSE)，译文和中文 LOGO 使用 [CC BY-SA 4.0](LICENSE-translations.md)。
 - 补丁里的中文字形来自思源宋体和站酷庆科黄油体，均使用 SIL Open Font License 1.1。
-- 中文 LOGO 的设计仿照原版，原版 LOGO、游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，带字幕的动画也包含原版画面和配音。公开分发前需要确认权利人的许可。
+- 安装器使用 zlib、libogg 和 libtheora，许可文本见 [LICENSE-third-party.txt](LICENSE-third-party.txt)。
+- 中文 LOGO 的设计仿照原版，原版 LOGO、游戏及其素材的权利归原权利人所有。安装器不带原版文件。装好后的模组包含有原版字体里的拉丁字形，带字幕的动画含有原版画面和配音，这些生成的文件不要公开分发。
