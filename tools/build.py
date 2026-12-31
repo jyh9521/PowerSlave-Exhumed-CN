@@ -11,6 +11,7 @@ from PIL import Image
 
 import catalog
 import fonts
+import title
 from settings import FONTS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +84,8 @@ def main():
         sheet.save(png, 'PNG')
         files[f'fonts/{name}.kfont'] = kfont.encode('ascii')
         files[f'fonts/{name}.png'] = png.getvalue()
+
+    files[title.TITLE] = title.build(source[title.TITLE])
 
     args.out.mkdir(parents=True, exist_ok=True)
     target = args.out / PACKAGE

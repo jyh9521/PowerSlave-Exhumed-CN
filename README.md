@@ -28,8 +28,9 @@ python tools/install.py --game "<游戏目录>" --restore
 | 中文字体 | 小号字体用思源宋体，大号字体用站酷庆科黄油体重绘成原版的蓝底金边 |
 | 开场和结局动画 | 英文配音，已加中文字幕 |
 | 拉美西斯的语音 | 英文配音，中文字幕放在单独的模组包 `PowerslaveCN-Ramses.kpf` 里 |
-| 语言选项里的 “English”、制作人员名单、启动时的 “Loading...”、存档位上的 “Time:” | 写在程序里，保留英文 |
-| 标题图和手柄按键图标 | 保留原样 |
+| 语言选项里的 “English”、制作人员名单、主菜单顶部的 “Powerslave”、启动时的 “Loading...”、存档位上的 “Time:” | 写在程序里，保留英文 |
+| 标题画面 | 换成按原版风格重画的中文 LOGO，底图里被遮住的部分做了修补 |
+| 纪念日标题图和手柄按键图标 | 保留原样 |
 
 Steam 的成就列表由 Steam 提供，不受补丁影响。
 
@@ -69,10 +70,10 @@ python -m unittest discover -s tests
 
 ## 参与翻译
 
-译文在 `locales/zh-CN/strings.tsv`，每行依次是条目名、文本类型、原文校验值和译文。动画和拉美西斯的字幕是 `locales/zh-CN/movies/` 和 `locales/zh-CN/ramses/` 下的 SRT 文件，每条一行。译名见 [名词表](docs/GLOSSARY.md)，格式和引擎的限制见 [技术记录](docs/TECHNICAL.md)，游戏内检查步骤见 [测试](docs/TESTING.md)。反馈问题时请附截图和所在场景。
+译文在 `locales/zh-CN/strings.tsv`，每行依次是条目名、文本类型、原文校验值和译文。动画和拉美西斯的字幕是 `locales/zh-CN/movies/` 和 `locales/zh-CN/ramses/` 下的 SRT 文件，每条一行。LOGO 由 `tools/logo.py` 绘制，成品在 `assets/logo-zh-CN.png`。译名见 [名词表](docs/GLOSSARY.md)，格式和引擎的限制见 [技术记录](docs/TECHNICAL.md)，游戏内检查步骤见 [测试](docs/TESTING.md)。反馈问题时请附截图和所在场景。
 
 ## 许可与致谢
 
-- 代码使用 [MIT 许可](LICENSE)，译文使用 [CC BY-SA 4.0](LICENSE-translations.md)。
+- 代码使用 [MIT 许可](LICENSE)，译文和中文 LOGO 使用 [CC BY-SA 4.0](LICENSE-translations.md)。
 - 补丁里的中文字形来自思源宋体和站酷庆科黄油体，均使用 SIL Open Font License 1.1。
-- 游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，带字幕的动画也包含原版画面和配音。公开分发前需要确认权利人的许可。
+- 中文 LOGO 的设计仿照原版，原版 LOGO、游戏及其素材的权利归原权利人所有。生成的补丁包含原版字体里的拉丁字形，带字幕的动画也包含原版画面和配音。公开分发前需要确认权利人的许可。
