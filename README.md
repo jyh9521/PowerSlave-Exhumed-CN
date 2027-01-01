@@ -6,7 +6,7 @@
 
 ## 安装
 
-退出游戏，运行 `PowerSlave-Exhumed-CN-v1.0.0.exe`，确认游戏目录后点“安装汉化”。需要 64 位的 Windows 10 或更新版本。给动画加字幕要用几十秒到几分钟，取决于处理器。
+到 [Releases](https://github.com/jyh9521/PowerSlave-Exhumed-CN/releases) 下载安装器。退出游戏，运行后确认游戏目录，点“安装汉化”。需要 64 位的 Windows 10 或更新版本。给动画加字幕要用几十秒到几分钟，取决于处理器。
 
 启动游戏时语言保持 English。补丁替换的是英文文本和英文版动画，选其他语言会显示该语言的原文。
 

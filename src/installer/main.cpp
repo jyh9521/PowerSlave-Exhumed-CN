@@ -120,8 +120,8 @@ static void paintPanel(HDC to, int x, int y) {  // x, y: where the window begins
 
 static const Color kInk(16, 9, 8), kGold(255, 196, 78), kGoldLight(255, 236, 160), kCream(250, 226, 178), kOff(150, 112, 82);
 
-// Letters with a hard shadow to the lower right, like those of the game.
-static void write(Graphics& g, const wstring& text, RectF at, REAL size, Color color, bool middle) {
+// Letters with a hard shadow to the lower right, like those of the game. Returns the place they take.
+static RectF write(Graphics& g, const wstring& text, RectF at, REAL size, Color color, bool middle) {
     FontFamily family;
     int found = 0;
     if (g_fonts) g_fonts->GetFamilies(1, &family, &found);
@@ -140,6 +140,9 @@ static void write(Graphics& g, const wstring& text, RectF at, REAL size, Color c
     g.TranslateTransform(-off, -off);
     g.DrawPath(&around, &path);
     g.FillPath(&brush, &path);
+    RectF place;
+    path.GetBounds(&place);
+    return place;
 }
 
 static wstring caption(HWND item) {
@@ -209,10 +212,10 @@ static void drawLink(Graphics& g, const DRAWITEMSTRUCT& d, REAL width, REAL heig
         }
     }
     const REAL left = x + 24 * s;
-    write(g, caption(d.hwndItem), RectF(left, 0, width - left, height), 15.5f * s, color, false);
+    const RectF name = write(g, caption(d.hwndItem), RectF(left, 0, width - left, height), 15.5f * s, color, false);
     Pen under(color, s);
     if (d.itemState & ODS_FOCUS) under.SetDashStyle(DashStyleDash);
-    g.DrawLine(&under, left + 3 * s, height - 3 * s, width - 8 * s, height - 3 * s);
+    g.DrawLine(&under, name.X, height - 3 * s, name.GetRight(), height - 3 * s);
 }
 
 // The state of things, and while something is running a red bar like the one for health.
